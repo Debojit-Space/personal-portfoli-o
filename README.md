@@ -40,4 +40,21 @@ This project is built with:
 
 ## How can I deploy this project?
 
+## YouTube, Substack and X rows
 
+The homepage asks `/api/latest` (a Cloudflare Pages Function in `functions/`) for the newest posts.
+
+- **YouTube and Substack** come from their public feeds, checked at most every half hour.
+- **X** posts are chosen on the admin page at `/admin`.
+
+If something can't be loaded, the lists in `src/content/latest.ts` and `src/content/x-posts.ts` show instead.
+
+### Settings the admin page needs
+
+The page stays closed until all of these are set in Cloudflare.
+
+1. A KV namespace, bound to the Pages project as `SITE_KV`.
+2. A self-hosted Cloudflare Access application for the path `admin` on the site's domain, with a policy that allows only the owner's email address.
+3. Two variables on the Pages project: `ACCESS_TEAM_DOMAIN` (such as `https://example.cloudflareaccess.com`) and `ACCESS_AUD` (the application's Audience tag).
+
+Deploy again after changing them. To test on a branch address, add its hostname to the Access application and set the same binding and variables for the preview environment.

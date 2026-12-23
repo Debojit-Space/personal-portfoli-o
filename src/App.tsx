@@ -1,5 +1,5 @@
 import { Toaster } from "@/components/ui/toaster";
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -10,6 +10,8 @@ import Projects from "./pages/Projects";
 import BlogCategory from "./pages/BlogCategory";
 import BlogPost from "./pages/BlogPost";
 import NotFound from "./pages/NotFound";
+
+const Admin = lazy(() => import("./pages/Admin"));
 
 const queryClient = new QueryClient();
 
@@ -28,6 +30,7 @@ const ScrollHandler = ({ children }: { children: React.ReactNode }) => {
 
 const App = () => {
   useEffect(() => {
+    if (window.location.pathname.startsWith("/admin")) return;
     // Load chatbot embed script
     const script = document.createElement("script");
     // ⚡ Use your local Worker for testing OR your deployed Worker URL
@@ -54,6 +57,7 @@ const App = () => {
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/projects" element={<Projects />} />
+              <Route path="/admin" element={<Suspense fallback={null}><Admin /></Suspense>} />
               <Route path="/:slug" element={<BlogCategory />} />
               <Route path="/:slug/:post" element={<BlogPost />} />
               {/* Catch-all route */}

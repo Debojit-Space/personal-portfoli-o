@@ -2,7 +2,8 @@ import { BsSubstack } from "react-icons/bs";
 import { FaXTwitter } from "react-icons/fa6";
 import avatarX from "@/assets/latest/avatar-x.jpg";
 import avatarChannel from "@/assets/latest/avatar-channel.jpg";
-import type { Article, Video, XPost } from "@/content/latest";
+import type { Article, Video } from "@/content/post-types";
+import { X_HANDLE, xPostTime, xPostUrl, type XPost } from "@/content/x-posts";
 
 /* Cards that look like posts embedded from each site. They are plain links, so no outside scripts load. */
 
@@ -12,9 +13,9 @@ const Cover = ({ src }: { src: string }) => <img src={src} width={720} height={4
 const withHashtags = (text: string) =>
   text.split(/(#\w+)/).map((part, i) => (part.startsWith("#") ? <i key={i}>{part}</i> : part));
 
-export const XCard = ({ href, text, time, pinned, image, video, quote }: XPost) => (
+export const XCard = ({ id, text, pinned, image, video, quote }: XPost) => (
   <li>
-    <a className="plain em x" href={href}>
+    <a className="plain em x" href={xPostUrl(id)}>
       <div className="by">
         <Avatar src={avatarX} />
         <div>
@@ -25,14 +26,14 @@ export const XCard = ({ href, text, time, pinned, image, video, quote }: XPost) 
               <path d="M7 11.300l2.700 2.700 5.300-5.700" />
             </svg>
           </b>
-          <span>@dkbanik{pinned && " · Pinned"}</span>
+          <span>@{X_HANDLE}{pinned && " · Pinned"}</span>
         </div>
         <FaXTwitter className="logo" aria-hidden="true" />
       </div>
       <p className={image ? "tx" : "tx big"}>{withHashtags(text)}</p>
       {quote && <div className="qt"><b>{quote.name}</b> <span>{quote.handle}</span><p>{quote.text}</p></div>}
       {image && <div className="md"><Cover src={image} />{video && <PlayIcon />}</div>}
-      <span className="tm">{time}</span>
+      <span className="tm">{xPostTime(id)}</span>
       <span className="go">Read more on X</span>
     </a>
   </li>
@@ -48,7 +49,7 @@ const PlayIcon = () => (
 export const VideoCard = ({ href, title, date, length, image }: Video) => (
   <li>
     <a className="plain em yt" href={href}>
-      <div className="md"><Cover src={image} /><PlayIcon /><span className="ln">{length}</span></div>
+      <div className="md"><Cover src={image} /><PlayIcon />{length && <span className="ln">{length}</span>}</div>
       <div className="by">
         <Avatar src={avatarChannel} />
         <div><b>{title}</b><span>Debojit · {date}</span></div>

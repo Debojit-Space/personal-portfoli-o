@@ -1,5 +1,4 @@
-import traderDna from "@/assets/latest/x-trader-dna.jpg";
-import kmew from "@/assets/latest/x-kmew.jpg";
+import type { Article, Video } from "./post-types";
 import mcp from "@/assets/latest/yt-mcp.jpg";
 import food from "@/assets/latest/yt-food.jpg";
 import slides from "@/assets/latest/yt-notebooklm-slides.jpg";
@@ -11,57 +10,13 @@ import victimMindset from "@/assets/latest/sub-victim-mindset.jpg";
 import sankalpa from "@/assets/latest/sub-sankalpa.jpg";
 import movies from "@/assets/latest/sub-spring-ai-movies.jpg";
 
-/** A post on X. */
-export type XPost = {
-  href: string;
-  text: string;
-  time: string;
-  pinned?: boolean;
-  /** 720 by 405 pixels. */
-  image?: string;
-  video?: boolean;
-  /** The post by someone else that this one quotes. */
-  quote?: { name: string; handle: string; text: string };
-};
-
-/** A YouTube video or a Substack post. Images are 720 by 405 pixels. */
-export type Video = { href: string; title: string; date: string; length: string; image: string };
-export type Article = { href: string; title: string; subtitle: string; date: string; image: string };
-
 /*
- * The five most recent posts from each account, newest first, with the pinned post first on X.
- * These are entered by hand: replace the oldest when something new is out.
+ * The site gets new videos and Substack posts by itself (functions/api/latest.ts). These lists show
+ * until that answer arrives, or if it fails. For posts in both places the entry here is used,
+ * because it has a video length and an image that loads from this site.
  */
-const x = (id: string) => `https://x.com/dkbanik/status/${id}`;
 const video = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 const substack = (slug: string) => `https://debojit.substack.com/p/${slug}`;
-
-export const xPosts: XPost[] = [
-  {
-    href: x("2134684903224811572"), time: "9:48 PM · Dec 20, 2026", pinned: true, image: traderDna, video: true,
-    text: "I uploaded 6 months of my trades and it told me what kind of trader I am.\n\nI never told it my strategy. It still worked out that I'm a Stage 2 Trend Rider: few wins, big winners, losers cut early.",
-  },
-  {
-    href: x("2135645315915206735"), time: "1:24 PM · Dec 23, 2026",
-    text: "Never thought reaching 300 followers in X would be that tough\n\nNext Target 🎯 500",
-  },
-  {
-    href: x("2135641983377133871"), time: "1:11 PM · Dec 23, 2026",
-    text: "#KRISHCA finally the long waited news",
-    quote: {
-      name: "StableAnalysis", handle: "@MK39117817",
-      text: "Krishca Update: Plans now turning into commercial production.",
-    },
-  },
-  {
-    href: x("2135638904518910257"), time: "12:59 PM · Dec 23, 2026",
-    text: "There's so much work to do, so many ideas in mind.\n\nAI literally is making me work more.\n\nClaude is working in the background while I am looking into charts n businesses",
-  },
-  {
-    href: x("2135629089755344961"), time: "12:20 PM · Dec 23, 2026", image: kmew,
-    text: "Knowledge Marine #KMEW bags a ₹443 crore maintenance dredging order from Paradip Port Authority, FY28 to FY30.\n\n👉 New order: ₹443 crore incl. GST, ~₹376 crore ex-GST\n\n👉 Q2 FY27 order book: ₹1,733 crore",
-  },
-];
 
 export const videos: Video[] = [
   { href: video("cDgDOiTVy-A"), title: "MCP Server Explained: Why AI Can't Just Call Your API", date: "19 Dec 2026", length: "20:24", image: mcp },
