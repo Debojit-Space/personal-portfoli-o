@@ -26,14 +26,14 @@ const Channel = ({ reason, site, href, Icon, label, children }: Props) => (
 
 const FollowLinks = () => (
   <div className="follow">
-    <Channel reason="For finance and markets" site="X" href="https://x.com/dkbanik" Icon={FaXTwitter} label="recent posts on X">
-      {xPosts.map((post) => <XCard key={post.href} {...post} />)}
-    </Channel>
     <Channel reason="For tech videos" site="YouTube" href="https://www.youtube.com/@debojit0603" Icon={FaYoutube} label="latest videos on YouTube">
       {videos.map((video) => <VideoCard key={video.href} {...video} />)}
     </Channel>
     <Channel reason="To know me a little better" site="Substack" href="https://substack.com/@dkbanik" Icon={BsSubstack} label="latest posts on Substack">
       {substackPosts.map((post) => <SubstackCard key={post.href} {...post} />)}
+    </Channel>
+    <Channel reason="For finance and markets" site="X" href="https://x.com/dkbanik" Icon={FaXTwitter} label="recent posts on X">
+      {xPosts.map((post) => <XCard key={post.href} {...post} />)}
     </Channel>
   </div>
 );
