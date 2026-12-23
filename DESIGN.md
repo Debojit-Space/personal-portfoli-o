@@ -37,4 +37,4 @@ Content is up to 1180px wide with 16 to 48px side gutters. Sections have 64 to 1
 
 ## Imagery
 
-The sea photograph appears once, on the homepage. Project screenshots are real, shown in grayscale, and turn to color on hover. Images in the X, YouTube and Substack cards stay in color.
+The sea photograph appears once, on the homepage, with the portrait (`.me`) beside the title: a cut-out over an orange sun that rises when the page opens, grayscale until hovered. Project screenshots are real, shown in grayscale, and turn to color on hover. Images in the X, YouTube and Substack cards stay in color.

@@ -1,4 +1,5 @@
 import sea from "@/assets/sea.jpg";
+import debojit from "@/assets/debojit.webp";
 import SiteNav from "@/components/SiteNav";
 import ProjectsSection from "@/components/ProjectsSection";
 import ExperienceSection from "@/components/ExperienceSection";
@@ -28,6 +29,9 @@ const Index = () => {
               <a className="btn" href="#contact">Get in touch</a>
             </div>
           </div>
+        </div>
+        <div className="me">
+          <img src={debojit} width={760} height={883} alt="Debojit in a white cap and sunglasses, smiling" />
         </div>
         <img src={sea} width={1120} height={832} alt="A person meditating on a cliff above a calm sea, in black and white" />
       </header>
