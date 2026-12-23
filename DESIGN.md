@@ -1,6 +1,6 @@
 # Design
 
-Calm black and white, led by one photograph, with a single crimson accent. Values live as CSS variables at the top of `src/site.css`; use the names, not raw values.
+Calm black and white, led by one photograph, with orange as the only color. Values live as CSS variables at the top of `src/site.css`; use the names, not raw values.
 
 ## Color
 
@@ -9,11 +9,12 @@ Calm black and white, led by one photograph, with a single crimson accent. Value
 | `--bg` | #ffffff | #1b1c1c | Page background |
 | `--ink` | #141414 | #f0f0ee | Text, filled controls |
 | `--soft` | #575957 | #b4b6b3 | Secondary text |
-| `--mist` | #e3e4e2 | #2a2c2b | Quiet panels, contact band |
+| `--mist` | #e3e4e2 | #2a2c2b | Quiet panels |
 | `--line` | #c9cbc8 | #454846 | Rules and control borders |
-| `--red` | #b3123c | #ff8099 | The one accent: link hover, focus, the query result |
+| `--orange` | #ff7a1a | #ff7a1a | Fills: main button, selected topic, contact band. Text on it is always #141414 |
+| `--accent` | #b84300 | #ff8a3d | Orange as text: link hover, focus, dates in the experience band, the query result |
 
-The experience band is dark (#232424) in both themes. Text on the hero photo is always dark, because the photo is light.
+The experience band is dark (#141414) in both themes. Text on the hero photo is always dark, because the photo is light.
 
 ## Typography
 
