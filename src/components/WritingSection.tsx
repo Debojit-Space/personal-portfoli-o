@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { articles, type Topic } from "@/content/articles";
 import ArticleList from "./ArticleList";
+import FollowLinks from "./FollowLinks";
 
 const topics: ("All" | Topic)[] = ["All", "Finance", "Tech", "Spirituality"];
 
@@ -18,7 +19,7 @@ const WritingSection = () => {
           </div>
         </div>
         <ArticleList items={articles.filter((a) => topic === "All" || a.topic === topic)} />
-        <p className="more">I also publish on <a href="https://debojit.substack.com/">Substack</a>.</p>
+        <FollowLinks />
       </div>
     </section>
   );

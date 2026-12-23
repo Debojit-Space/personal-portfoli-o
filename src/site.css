@@ -71,6 +71,12 @@ article p{max-width:58ch}.made{color:var(--soft);font-size:15px;margin:10px 0 16
 #list span{color:var(--soft);font-size:15px;white-space:nowrap}
 #list a:hover strong{text-decoration:underline;text-decoration-thickness:1px}
 .more{margin-top:24px}
+.follow{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 32px;margin-top:48px}
+.follow p{font-size:19px;font-weight:600;margin-bottom:14px}
+.follow .btn{gap:10px;background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.follow .btn:hover{background:var(--orange);border-color:var(--orange);color:#141414}
+.follow svg{width:18px;height:18px;flex:none}
+@media(max-width:900px){.follow{grid-template-columns:1fr;gap:26px}}
 
 /* contact */
 #contact{background:var(--orange);color:#141414;--soft:#141414;--line:#14141466;--accent:#141414}
