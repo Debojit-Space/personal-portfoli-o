@@ -1,45 +1,46 @@
-import { useRef, useState } from "react";
-import type { Post } from "@/content/latest";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
-type Props = { label: string; posts: Post[]; more: string; moreHref: string };
+type Props = { label: string; more: string; moreHref: string; lead: ReactNode; children: ReactNode };
 
-const PostCarousel = ({ label, posts, more, moreHref }: Props) => {
+/** A full-width row of cards that scrolls sideways, with arrows. Children are <li> cards. */
+const PostCarousel = ({ label, more, moreHref, lead, children }: Props) => {
   const track = useRef<HTMLUListElement>(null);
-  const [current, setCurrent] = useState(0);
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
 
-  const go = (index: number) => {
+  const update = useCallback(() => {
     const list = track.current;
-    list?.scrollTo({ left: index * list.clientWidth });
-  };
+    if (!list) return;
+    setAtStart(list.scrollLeft < 4);
+    setAtEnd(list.scrollLeft + list.clientWidth > list.scrollWidth - 4);
+  }, []);
 
-  const onScroll = () => {
+  useEffect(() => {
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, [update]);
+
+  const move = (cards: number) => {
     const list = track.current;
-    if (list) setCurrent(Math.round(list.scrollLeft / list.clientWidth));
+    const [first, second] = list?.children ?? [];
+    if (!list || !(first instanceof HTMLElement) || !(second instanceof HTMLElement)) return;
+    list.scrollBy({ left: cards * (second.offsetLeft - first.offsetLeft) });
   };
 
   return (
     <div className="car" role="group" aria-label={label}>
-      <ul ref={track} onScroll={onScroll}>
-        {posts.map(({ href, text, note, image }) => (
-          <li key={href}>
-            <a className={image ? "plain" : "plain quote"} href={href}>
-              {image && <img src={image} width={720} height={405} loading="lazy" alt="" />}
-              <strong>{text}</strong>
-              <span>{note}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
       <div className="ctl">
-        <button type="button" aria-label={`Previous, ${label}`} disabled={current === 0} onClick={() => go(current - 1)}>
+        {lead}
+        <a className="all" href={moreHref}>{more}</a>
+        <button type="button" aria-label={`Previous, ${label}`} disabled={atStart} onClick={() => move(-1)}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
         </button>
-        <span>{current + 1} of {posts.length}</span>
-        <button type="button" aria-label={`Next, ${label}`} disabled={current === posts.length - 1} onClick={() => go(current + 1)}>
+        <button type="button" aria-label={`Next, ${label}`} disabled={atEnd} onClick={() => move(1)}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
         </button>
-        <a href={moreHref}>{more}</a>
       </div>
+      <ul ref={track} onScroll={update}>{children}</ul>
     </div>
   );
 };
