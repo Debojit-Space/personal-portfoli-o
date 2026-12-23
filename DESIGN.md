@@ -11,8 +11,7 @@ Calm black and white, led by one photograph, with orange as the only color. Valu
 | `--soft` | #575957 | #b4b6b3 | Secondary text |
 | `--mist` | #e3e4e2 | #2a2c2b | Quiet panels |
 | `--line` | #c9cbc8 | #454846 | Rules and control borders |
-| `--orange` | #ff7a1a | #ff7a1a | Fills: main button, selected topic, contact band. Text on it is always #141414 |
-| `--accent` | #b84300 | #ff8a3d | Orange as text: link hover, focus, dates in the experience band, the query result |
+| `--orange` | #ff7a1a | #ff7a1a | The only orange. Fills (main button, selected topic, contact band) with #141414 text, and large years, topics and link underlines. Never use it for body text on white |
 
 The experience band is dark (#141414) in both themes. Text on the first-screen photo is always white, because the photo is darkened behind it.
 
