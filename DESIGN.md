@@ -14,7 +14,7 @@ Calm black and white, led by one photograph, with orange as the only color. Valu
 | `--orange` | #ff7a1a | #ff7a1a | Fills: main button, selected topic, contact band. Text on it is always #141414 |
 | `--accent` | #b84300 | #ff8a3d | Orange as text: link hover, focus, dates in the experience band, the query result |
 
-The experience band is dark (#141414) in both themes. Text on the hero photo is always dark, because the photo is light.
+The experience band is dark (#141414) in both themes. Text on the first-screen photo is always white, because the photo is darkened behind it.
 
 ## Typography
 
@@ -37,4 +37,4 @@ Content is up to 1180px wide with 16 to 48px side gutters. Sections have 64 to 1
 
 ## Imagery
 
-The sea photograph appears once, on the homepage, with the portrait (`.me`) beside the title: a cut-out over an orange sun that rises when the page opens, grayscale until hovered. Project screenshots are real, shown in grayscale, and turn to color on hover. Images in the X, YouTube and Substack cards stay in color.
+The park photograph fills the first screen, in black and white, with the title over its darkened side. Phones and tablets get a taller crop with the title above. Never cut Debojit out of a photo. Project screenshots are real, shown in grayscale, and turn to color on hover. Images in the X, YouTube and Substack cards stay in color.

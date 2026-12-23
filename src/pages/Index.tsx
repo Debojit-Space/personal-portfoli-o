@@ -1,5 +1,5 @@
-import sea from "@/assets/sea.jpg";
-import debojit from "@/assets/debojit.webp";
+import parkTall from "@/assets/park-tall.webp";
+import parkWide from "@/assets/park-wide.webp";
 import SiteNav from "@/components/SiteNav";
 import ProjectsSection from "@/components/ProjectsSection";
 import ExperienceSection from "@/components/ExperienceSection";
@@ -30,10 +30,10 @@ const Index = () => {
             </div>
           </div>
         </div>
-        <div className="me">
-          <img src={debojit} width={760} height={883} alt="Debojit in a white cap and sunglasses, smiling" />
-        </div>
-        <img src={sea} width={1120} height={832} alt="A person meditating on a cliff above a calm sea, in black and white" />
+        <picture className="photo">
+          <source media="(max-width: 1000px)" srcSet={parkTall} width={1200} height={1478} />
+          <img src={parkWide} width={1659} height={1012} alt="Debojit standing under a tree in a park, hands on hips, in black and white" />
+        </picture>
       </header>
       <main>
         <ProjectsSection />
