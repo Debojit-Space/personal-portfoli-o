@@ -38,10 +38,10 @@ const ExperienceSection = () => (
 </ol>
 
 <dl className="kit">
-<div><dt>Languages</dt><dd>Java, Scala, Python, Ruby, JavaScript</dd></div>
+<div><dt>Languages</dt><dd>Java, TypeScript, JavaScript, Scala, Python, Ruby</dd></div>
 <div><dt>Backend</dt><dd>Spring Boot, GraphQL, Kafka, Kubernetes, AWS</dd></div>
 <div><dt>Data</dt><dd>PostgreSQL, MySQL, Cassandra, Redis, Elasticsearch</dd></div>
-<div><dt>AI</dt><dd>RAG, LlamaIndex, LangChain, LangGraph, Hugging Face</dd></div></dl>
+<div><dt>AI</dt><dd>Sierra, RASA CALM, MCP, RAG, LlamaIndex, LangChain, LangGraph, Hugging Face</dd></div></dl>
 
 <a className="btn" href={resume} target="_blank" rel="noopener">Open my resume (PDF)</a></div></section>
 );
