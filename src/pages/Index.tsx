@@ -9,7 +9,7 @@ import { usePageMeta } from "@/hooks/use-page-meta";
 const Index = () => {
   usePageMeta(
     "Debojit Banik, software engineer",
-    "Debojit Banik is a software engineer with 8+ years in backend systems, now building AI tools. Projects, experience and writing."
+    "Debojit Banik is a software engineer with 9+ years in backend systems, now building AI tools. Projects, experience and writing."
   );
 
   return (
@@ -20,7 +20,7 @@ const Index = () => {
           <div className="say">
             <h1>I build backend systems, and AI tools people can talk to.</h1>
             <p>
-              I'm Debojit, a software engineer with 8+ years in Java and distributed systems. I also write about
+              I'm Debojit, a software engineer with 9+ years in backend and distributed systems. I also write about
               Indian companies and clear thinking.
             </p>
             <div className="row">
