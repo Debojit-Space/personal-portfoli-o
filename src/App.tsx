@@ -13,22 +13,15 @@ import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
+/** Scrolls to the section in the address (such as /#projects), or to the top of a new page. */
 const ScrollHandler = ({ children }: { children: React.ReactNode }) => {
-  const location = useLocation();
+  const { pathname, hash, key } = useLocation();
 
   useEffect(() => {
-    if (location.state?.scrollTo) {
-      const targetId = location.state.scrollTo;
-      const element = document.getElementById(targetId);
-      if (element) {
-        setTimeout(() => {
-          element.scrollIntoView({ behavior: "smooth" });
-        }, 100);
-      }
-      // Clear state after first use
-      window.history.replaceState({}, document.title);
-    }
-  }, [location]);
+    const target = hash ? document.getElementById(hash.slice(1)) : null;
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [pathname, hash, key]);
 
   return <>{children}</>;
 };

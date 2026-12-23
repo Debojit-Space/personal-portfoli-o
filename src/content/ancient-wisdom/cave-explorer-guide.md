@@ -2,8 +2,6 @@
 
 Ever find yourself so deep in a problem that you forget why you started digging in the first place? Welcome to the classic **cave explorer dilemma**—and it's costing you big time.
 
-[184]
-
 ## The Two Ways Your Brain Works (And Why You Need Both)
 
 Think of your mind as having two superpowers:
@@ -20,8 +18,6 @@ Think of your mind as having two superpowers:
 - Spots opportunities others miss
 - But... might lack the depth to execute
 
-[185]
-
 Here's the kicker: **You need BOTH to win in today's world.**
 
 ## Why Netflix Beats Blockbuster (Spoiler: It's Not Just Streaming)
@@ -35,8 +31,6 @@ Netflix didn't just think vertically about movies. They thought horizontally:
 Blockbuster? They were master cave-divers in the "physical rental" cave. They knew everything about store operations, inventory management, and late fees. But they never looked up to see the streaming revolution coming.
 
 ## The T-Shaped Professional: Your Career Superpower
-
-[186]
 
 The most valuable people in any field are **T-shaped**:
 - **Vertical bar** = Deep expertise in ONE thing
@@ -85,10 +79,10 @@ Don't pick vertical OR horizontal—**dance between them**.
 
 ## Books That'll Blow Your Mind 📚
 
-- **"Range" by David Epstein**: Why generalists win[84][85]
-- **"Lateral Thinking" by Edward de Bono**: The OG guide to thinking sideways[31]
-- **"Deep Work" by Cal Newport**: Master the art of focus[91]
-- **"The Fifth Discipline" by Peter Senge**: Systems thinking for the win[150]
+- **"Range" by David Epstein**: Why generalists win
+- **"Lateral Thinking" by Edward de Bono**: The OG guide to thinking sideways
+- **"Deep Work" by Cal Newport**: Master the art of focus
+- **"The Fifth Discipline" by Peter Senge**: Systems thinking for the win
 
 ## The Bottom Line
 

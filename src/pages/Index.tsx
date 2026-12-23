@@ -1,34 +1,43 @@
-import Navigation from "@/components/Navigation";
-import Hero from "@/components/Hero";
-import FeatureSection from "@/components/FeatureSection";
-import ContentSections from "@/components/ContentSections";
-import Contact from "@/components/Contact";
-import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import sea from "@/assets/sea.jpg";
+import SiteNav from "@/components/SiteNav";
+import ProjectsSection from "@/components/ProjectsSection";
+import ExperienceSection from "@/components/ExperienceSection";
+import WritingSection from "@/components/WritingSection";
+import ContactSection from "@/components/ContactSection";
+import { usePageMeta } from "@/hooks/use-page-meta";
 
 const Index = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    // Handle scrolling to specific section when navigating back from Projects page
-    if (location.state?.scrollTo) {
-      const sectionId = location.state.scrollTo;
-      setTimeout(() => {
-        const element = document.getElementById(sectionId);
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 100); // Small delay to ensure page is fully rendered
-    }
-  }, [location.state]);
+  usePageMeta(
+    "Debojit Banik, software engineer",
+    "Debojit Banik is a software engineer with 8+ years in backend systems, now building AI tools. Projects, experience and writing."
+  );
 
   return (
-    <div className="min-h-screen">
-      <Navigation />
-      <Hero />
-      <FeatureSection />
-      <ContentSections />
-      <Contact />
+    <div className="site">
+      <header className="hero">
+        <div className="wrap">
+          <SiteNav />
+          <div className="say">
+            <h1>I build backend systems, and AI tools people can talk to.</h1>
+            <p>
+              I'm Debojit, a software engineer with 8+ years in Java and distributed systems. I also write about
+              Indian companies and clear thinking.
+            </p>
+            <div className="row">
+              <a className="btn full" href="#projects">See my projects</a>
+              <a className="btn" href="#contact">Get in touch</a>
+            </div>
+          </div>
+        </div>
+        <img src={sea} width={1120} height={832} alt="A person meditating on a cliff above a calm sea, in black and white" />
+      </header>
+      <main>
+        <ProjectsSection />
+        <ExperienceSection />
+        <WritingSection />
+        <ContactSection />
+      </main>
+      <footer className="foot"><div className="wrap">Debojit Banik</div></footer>
     </div>
   );
 };
