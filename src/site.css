@@ -76,7 +76,26 @@ article p{max-width:58ch}.made{color:var(--soft);font-size:15px;margin:10px 0 16
 .follow .btn{gap:10px;background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .follow .btn:hover{background:var(--orange);border-color:var(--orange);color:#141414}
 .follow svg{width:18px;height:18px;flex:none}
-@media(max-width:900px){.follow{grid-template-columns:1fr;gap:26px}}
+.follow>li{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.car{width:100%;flex:1;display:flex;flex-direction:column;margin-top:22px}
+.car ul{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;border-radius:4px}
+.car ul::-webkit-scrollbar{display:none}
+.car li{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex}
+.car li a{flex:1;display:flex;flex-direction:column;min-width:0;padding-bottom:18px;background:var(--mist);text-decoration:none}
+.car li a:focus-visible{outline-offset:-3px}
+.car img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;filter:grayscale(1);transition:filter .3s}
+.car li a:hover img,.car li a:focus-visible img{filter:none}
+.car strong{padding:16px 18px 0;font-size:18px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.car li a:hover{color:inherit}.car li a:hover strong{text-decoration:underline;text-decoration-thickness:1px}
+.car li span{margin-top:auto;padding:10px 18px 0;font-size:15px;color:var(--soft)}
+.car .quote{background:#141414;color:#f0f0ee;--soft:#b9bbb8}.car .quote strong{padding-top:20px;font-size:20px;font-weight:500;line-height:1.4}
+.car .ctl{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:16px}
+.car .ctl button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1.5px solid var(--line);border-radius:50%;background:none;color:inherit;cursor:pointer}
+.car .ctl button:hover:not(:disabled){background:var(--orange);border-color:var(--orange);color:#141414}.car .ctl button:disabled{opacity:.35;cursor:default}
+.car .ctl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.car .ctl a{margin-left:auto;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+@media(prefers-reduced-motion:reduce){.car ul{scroll-behavior:auto}}
+@media(max-width:900px){.follow{grid-template-columns:1fr;gap:48px}}
 
 /* contact */
 #contact{background:var(--orange);color:#141414;--soft:#141414;--line:#14141466;--accent:#141414}

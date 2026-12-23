@@ -28,6 +28,7 @@ Content is up to 1180px wide with 16 to 48px side gutters. Sections have 64 to 1
 
 - `.btn` outlined button, `.btn.full` main action. One main action per screen.
 - `.tl` projects timeline: one line, an orange dot per project, newest first, grouped by year. Projects live in `src/content/projects.ts`; "Live" and "Try it live" appear only when a project has a page that opens.
+- `.follow` three channels under the articles (X, YouTube, Substack), each with a follow button and a `.car` carousel of its five latest posts. The posts are entered by hand in `src/content/latest.ts`; cover images are 720 by 405 in `src/assets/latest`.
 - `.links` links under a project: one orange "Try it live" button, then text links.
 - `ArticleList` rows with a rule between them, not cards.
 
