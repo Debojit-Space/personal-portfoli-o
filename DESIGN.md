@@ -27,7 +27,8 @@ Content is up to 1180px wide with 16 to 48px side gutters. Sections have 64 to 1
 ## Components
 
 - `.btn` outlined button, `.btn.full` main action. One main action per screen.
-- `.links` text links under a project, named for what happens ("Play the game").
+- `.tl` projects timeline: one line, an orange dot per project, newest first, grouped by year. Projects live in `src/content/projects.ts`; "Live" and "Try it live" appear only when a project has a page that opens.
+- `.links` links under a project: one orange "Try it live" button, then text links.
 - `ArticleList` rows with a rule between them, not cards.
 
 - `.band` black heading band on article and category pages: topic in orange, title in white.
