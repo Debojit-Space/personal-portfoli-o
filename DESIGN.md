@@ -30,6 +30,9 @@ Content is up to 1180px wide with 16 to 48px side gutters. Sections have 64 to 1
 - `.links` text links under a project, named for what happens ("Play the game").
 - `ArticleList` rows with a rule between them, not cards.
 
+- `.band` black heading band on article and category pages: topic in orange, title in white.
+- `.md` article text: orange list markers, links and table heading rule; code on black; quotes on `--mist`.
+
 ## Imagery
 
 The sea photograph appears once, on the homepage. Project screenshots are real, shown in grayscale, and turn to color on hover.

@@ -15,8 +15,8 @@ const Category = ({ slug }: { slug: string }) => {
   usePageMeta(`${title} by Debojit Banik`, `Articles on ${title.toLowerCase()} by Debojit Banik.`);
   return (
     <PageLayout>
+      <div className="band"><div className="wrap"><h1>{title}</h1></div></div>
       <div className="wrap page">
-        <h1>{title}</h1>
         <ArticleList items={articles.filter((a) => a.category === slug)} />
       </div>
     </PageLayout>

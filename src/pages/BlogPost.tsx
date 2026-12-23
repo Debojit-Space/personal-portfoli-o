@@ -51,10 +51,15 @@ const Post = ({ article }: { article: Article }) => {
 
   return (
     <PageLayout>
-      <article className="wrap page">
-        <div className="read">
-          <h1>{article.title}</h1>
-          <p className="meta">{article.topic}, {formatDate(article.date)}, {article.minutes} min read</p>
+      <article>
+        <div className="band">
+          <div className="wrap">
+            <p className="topic">{article.topic}</p>
+            <h1>{article.title}</h1>
+            <p className="meta">{formatDate(article.date)}, {article.minutes} min read</p>
+          </div>
+        </div>
+        <div className="wrap page">
           {failed ? (
             <p className="intro">This article didn't load. Refresh the page to try again.</p>
           ) : (
@@ -73,7 +78,7 @@ const Post = ({ article }: { article: Article }) => {
               )}
             </div>
           )}
-          <p className="more"><Link to="/#writing">See all articles</Link></p>
+          <p className="more"><Link className="btn full" to="/#writing">See all articles</Link></p>
         </div>
       </article>
     </PageLayout>

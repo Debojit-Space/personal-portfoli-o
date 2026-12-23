@@ -96,20 +96,26 @@ article p{max-width:58ch}.made{color:var(--soft);font-size:15px;margin:10px 0 16
 .bar{border-bottom:1px solid var(--line)}
 .page{padding-block:clamp(40px,6vw,80px) clamp(64px,9vw,120px)}
 .page .intro{color:var(--soft);font-size:20px;margin-top:16px;max-width:60ch}
-.page .meta{color:var(--soft);margin-top:20px}
-.read{max-width:760px}
-.read h1{font-size:clamp(32px,4.4vw,48px)}
-.md{overflow-wrap:anywhere;margin-top:44px;font-size:18px;line-height:1.65}
+.band{background:#141414;color:#f0f0ee;padding-block:clamp(40px,6vw,80px)}
+.band h1{font-size:clamp(32px,4.4vw,52px);max-width:22ch}
+.band .topic{color:#ff8a3d;font-weight:600;font-size:19px;margin-bottom:12px}
+.band .meta{color:#b9bbb8;margin-top:20px}
+.page>#list{margin-top:0}
+.md{overflow-wrap:anywhere;max-width:760px;font-size:18px;line-height:1.65}
+.md>:first-child{font-size:21px;line-height:1.5;margin-top:0}
+.page .more{margin-top:48px}
 .md>*+*{margin-top:1.1em}
 .md h2{font-size:28px;margin-top:2em}.md h3{font-size:22px;margin-top:1.7em}.md h4{font-weight:600;margin-top:1.5em}
 .md ul{list-style:disc}.md ol{list-style:decimal}.md ul,.md ol{padding-left:1.3em}.md li+li{margin-top:.4em}.md li>p{margin:0}
-.md li::marker{color:var(--soft)}
-.md blockquote{font-size:21px;line-height:1.45;font-weight:500;padding-left:1.3em}
+.md li::marker{color:var(--accent);font-weight:600}
+.md a{color:var(--accent);font-weight:500}
+.md blockquote{font-size:21px;line-height:1.45;font-weight:500;background:var(--mist);padding:20px 24px;border-radius:4px}
 .md code{background:var(--mist);padding:.1em .35em;border-radius:4px;font-size:.88em;overflow-wrap:anywhere}
 .md .code{position:relative}.md pre{background:#141414;color:#f0f0ee;padding:20px;border-radius:6px;overflow-x:auto;font-size:15px;line-height:1.55}
 .md pre code{background:none;padding:0;overflow-wrap:normal}
-.md .code button{position:absolute;top:8px;right:8px;min-height:36px;padding:2px 14px;border-radius:99px;background:#f0f0ee;color:#141414;font-size:14px;font-weight:600}
+.md .code button{position:absolute;top:8px;right:8px;min-height:36px;padding:2px 14px;border-radius:99px;background:var(--orange);color:#141414;font-size:14px;font-weight:600}
 .md .tbl{overflow-x:auto;overflow-wrap:normal}.md table{border-collapse:collapse;width:100%;font-size:16px}
 .md th,.md td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid var(--line)}
+.md thead th{border-bottom:2px solid var(--orange)}
 .md hr{border:0;border-top:1px solid var(--line);margin-block:2.4em}.md img{max-width:100%}
 .md strong{font-weight:600}
