@@ -27,6 +27,9 @@ a:hover{color:var(--orange)}
 h1{font-size:clamp(34px,4vw,58px)}
 .say p{font-size:19px;text-wrap:pretty;font-weight:500;max-width:44ch;margin:18px 0 24px}
 .row{display:flex;flex-wrap:wrap;gap:12px}
+.social{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:-8px 0 20px -10px}
+.social a{display:grid;place-items:center;width:44px;height:44px;border-radius:99px;transition:color .2s}
+.social svg{width:24px;height:24px}.hero .social a:hover{color:var(--orange)}
 .hero .btn:not(.full){background:#14141466}.hero .btn:hover{background:#fff;border-color:#fff;color:#141414}
 
 /* projects */
