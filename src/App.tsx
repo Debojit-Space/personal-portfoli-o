@@ -1,5 +1,5 @@
 import { Toaster } from "@/components/ui/toaster";
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -7,34 +7,31 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 
 import Index from "./pages/Index";
 import Projects from "./pages/Projects";
+import Games from "./pages/Games";
 import BlogCategory from "./pages/BlogCategory";
 import BlogPost from "./pages/BlogPost";
 import NotFound from "./pages/NotFound";
 
+const Admin = lazy(() => import("./pages/Admin"));
+
 const queryClient = new QueryClient();
 
+/** Scrolls to the section in the address (such as /#projects), or to the top of a new page. */
 const ScrollHandler = ({ children }: { children: React.ReactNode }) => {
-  const location = useLocation();
+  const { pathname, hash, key } = useLocation();
 
   useEffect(() => {
-    if (location.state?.scrollTo) {
-      const targetId = location.state.scrollTo;
-      const element = document.getElementById(targetId);
-      if (element) {
-        setTimeout(() => {
-          element.scrollIntoView({ behavior: "smooth" });
-        }, 100);
-      }
-      // Clear state after first use
-      window.history.replaceState({}, document.title);
-    }
-  }, [location]);
+    const target = hash ? document.getElementById(hash.slice(1)) : null;
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [pathname, hash, key]);
 
   return <>{children}</>;
 };
 
 const App = () => {
   useEffect(() => {
+    if (window.location.pathname.startsWith("/admin")) return;
     // Load chatbot embed script
     const script = document.createElement("script");
     // ⚡ Use your local Worker for testing OR your deployed Worker URL
@@ -61,6 +58,8 @@ const App = () => {
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/projects" element={<Projects />} />
+              <Route path="/games" element={<Games />} />
+              <Route path="/admin" element={<Suspense fallback={null}><Admin /></Suspense>} />
               <Route path="/:slug" element={<BlogCategory />} />
               <Route path="/:slug/:post" element={<BlogPost />} />
               {/* Catch-all route */}
