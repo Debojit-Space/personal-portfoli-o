@@ -1,7 +1,5 @@
 import { useState } from "react";
-import { social } from "@/content/social";
-
-const email = "debojitkangsabanik@gmail.com";
+import { email, social } from "@/content/social";
 
 const ways = [
   ["Book a meeting", "Google Calendar", "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3X46_VYOB0HWWJJiY2GhihgN7LizUg1K_3VIqK6-iq6tfdnek2moyOYnGbqhRCvnDBBkDAn6SC"],

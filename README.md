@@ -25,8 +25,8 @@ npm run dev
 | Work experience and skills | `src/components/ExperienceSection.tsx` |
 | Resume PDF | `src/content/resume/` |
 | Articles | Add a Markdown file in a folder of `src/content/`, then an entry in `src/content/articles.ts` |
-| Links to X, LinkedIn, YouTube, Substack and Instagram | `src/content/social.ts` |
-| Contact details | `src/components/ContactSection.tsx` |
+| Links to X, LinkedIn, YouTube, Substack and Instagram, and the email address | `src/content/social.ts` |
+| Other contact details | `src/components/ContactSection.tsx` |
 | Colors, type and spacing | `src/site.css`, following the rules in [DESIGN.md](DESIGN.md) |
 
 When you add a page or an article, add its address to `public/sitemap.xml` too.

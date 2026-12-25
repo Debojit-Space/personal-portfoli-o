@@ -1,3 +1,5 @@
+export const email = "debojitkangsabanik@gmail.com";
+
 export const social = {
   x: "https://x.com/dkbanik",
   linkedin: "https://www.linkedin.com/in/dkbanik/",
