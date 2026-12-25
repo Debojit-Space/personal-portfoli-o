@@ -78,7 +78,7 @@ const Post = ({ article }: { article: Article }) => {
               )}
             </div>
           )}
-          <p className="more"><Link className="btn full" to="/#writing">See all articles</Link></p>
+          <p className="more"><Link className="btn full" to="/writing">See all articles</Link></p>
         </div>
       </article>
     </PageLayout>

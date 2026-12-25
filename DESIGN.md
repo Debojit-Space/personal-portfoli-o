@@ -31,7 +31,7 @@ Content is up to 1180px wide with 16 to 48px side gutters. Sections have 64 to 1
 - `.follow` three full-width rows under the articles (YouTube, Substack, then X), each with a follow button and five posts that scroll sideways. The cards (`.em`) copy each site's own embed style and colors, the one exception to the orange, black and gray palette. YouTube and Substack update from their feeds, and X posts are chosen at `/admin` (see README). Images are 720 by 405.
 - `.game` one game: a color screenshot beside its name, a short description and one orange Play button. The homepage shows the newest game and `/games` shows all. Games live in `src/content/games.ts`.
 - `.links` links under a project: one orange "Try it live" button, then text links.
-- `ArticleList` rows with a rule between them, not cards.
+- `ArticleList` rows with a rule between them, not cards. The homepage shows the newest article of each topic (tech, spirituality, finance) and `/writing` shows all, with the topic filter.
 
 - `.band` black heading band on article and category pages: topic in orange, title in white.
 - `.md` article text: orange list markers, links and table heading rule; code on black; quotes on `--mist`.
