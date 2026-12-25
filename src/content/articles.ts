@@ -15,6 +15,15 @@ export interface Article {
 /** Newest first. Add an entry here for each new Markdown file. */
 export const articles: Article[] = [
   {
+    category: "tech-blogs",
+    file: "how-i-built-taaza-khabar",
+    topic: "Tech",
+    title: "How I built Taaza Khabar",
+    summary: "The steps behind a calm newspaper delivery game, made by talking to Claude.",
+    date: "2026-12-25",
+    minutes: 4,
+  },
+  {
     category: "market-analysis",
     file: "hbl-engineering-analysis",
     topic: "Finance",

@@ -31,6 +31,7 @@ export const projects: Project[] = [
     madeWith: "Claude and Three.js",
     live: "https://debojitbanik.com/games/taaza-khabar/",
     liveLabel: "Play it now",
+    article: "/tech-blogs/how-i-built-taaza-khabar",
     game: true,
     image: { src: taazaKhabar, width: 1200, height: 750 },
   },
