@@ -20,6 +20,14 @@ const Projects = () => {
 
   const projects: Project[] = [
     {
+      id: "project4",
+      title: "Taaza Khabar",
+      description: "A calm browser game about delivering newspapers around an Indian village at sunrise. Ride a cycle or scooty, or walk, and throw the paper to each house.",
+      route: "https://debojitbanik.com/games/taaza-khabar/",
+      liveUrl: "https://debojitbanik.com/games/taaza-khabar/",
+      technologies: ["three.js", "javascript", "cloudflare"]
+    },
+    {
       id: "project1",
       title: "Prompt Craft",
       description: "An interactive game designed to teach effective AI prompting techniques, where players craft prompts to generate precise target outputs. ",

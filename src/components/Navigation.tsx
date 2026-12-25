@@ -26,6 +26,11 @@ const Navigation = () => {
     setIsMobileMenuOpen(false);
   };
 
+  const handleGamesClick = () => {
+    navigate('/games');
+    setIsMobileMenuOpen(false);
+  };
+
   const handleConnectClick = () => {
     scrollToSection('contact');
   };
@@ -59,7 +64,7 @@ const Navigation = () => {
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden lg:flex items-center space-x-8">
             <button
               onClick={() => scrollToSection('about')}
               className="text-nav-text hover:text-nav-text-hover transition-colors duration-200 hover:bg-white/15 px-3 py-2 rounded-lg backdrop-blur-sm"
@@ -85,6 +90,12 @@ const Navigation = () => {
             >
               Spirituality
             </button>
+            <button
+              onClick={handleGamesClick}
+              className="text-nav-text hover:text-nav-text-hover transition-colors duration-200 hover:bg-white/15 px-3 py-2 rounded-lg backdrop-blur-sm"
+            >
+              Games
+            </button>
 
             <Button
               onClick={handleProjectsClick}
@@ -97,7 +108,7 @@ const Navigation = () => {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden">
+          <div className="lg:hidden">
             <Button
               variant="ghost"
               size="sm"
@@ -109,7 +120,7 @@ const Navigation = () => {
           </div>
 
           {/* Desktop Connect Button */}
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <Button
               onClick={handleConnectClick}
               className="bg-primary/80 text-primary-foreground hover:bg-primary/90 backdrop-blur-sm px-6 py-2 rounded-full shadow-lg shadow-primary/25 transition-all duration-300"
@@ -121,7 +132,7 @@ const Navigation = () => {
 
         {/* Mobile Navigation Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden mt-4 pb-4 border-t border-white/15 bg-background/60 backdrop-blur-xl rounded-lg">
+          <div className="lg:hidden mt-4 pb-4 border-t border-white/15 bg-background/60 backdrop-blur-xl rounded-lg">
             <div className="flex flex-col space-y-4 pt-4 px-4">
               <button
                 onClick={() => scrollToSection('about')}
@@ -146,6 +157,12 @@ const Navigation = () => {
                 className="text-nav-text hover:text-nav-text-hover transition-colors duration-200 text-left py-2 px-3 rounded-lg hover:bg-white/15 backdrop-blur-sm"
               >
                 Spirituality
+              </button>
+              <button
+                onClick={handleGamesClick}
+                className="text-nav-text hover:text-nav-text-hover transition-colors duration-200 text-left py-2 px-3 rounded-lg hover:bg-white/15 backdrop-blur-sm"
+              >
+                Games
               </button>
 
               <Button
