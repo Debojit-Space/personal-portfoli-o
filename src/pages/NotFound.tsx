@@ -9,7 +9,7 @@ const NotFound = () => {
       <div className="wrap page">
         <h1>This page doesn't exist</h1>
         <p className="intro">
-          Go to the <Link to="/">homepage</Link> or see <Link to="/#writing">all articles</Link>.
+          Go to the <Link to="/">homepage</Link> or see <Link to="/writing">all articles</Link>.
         </p>
       </div>
     </PageLayout>

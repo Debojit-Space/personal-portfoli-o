@@ -1,4 +1,7 @@
-export type Topic = "Finance" | "Tech" | "Spirituality";
+/** In the order the homepage shows them. */
+export const topics = ["Tech", "Spirituality", "Finance"] as const;
+
+export type Topic = (typeof topics)[number];
 
 export interface Article {
   /** Folder and file name under src/content, which is also the page address. */
@@ -78,6 +81,9 @@ export const articles: Article[] = [
     minutes: 4,
   },
 ];
+
+/** The newest article of each topic, for the homepage. */
+export const newestPerTopic = topics.flatMap((t) => articles.find((a) => a.topic === t) ?? []);
 
 export const articlePath = (a: Article) => `/${a.category}/${encodeURIComponent(a.file)}`;
 
