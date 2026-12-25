@@ -16,6 +16,15 @@ export interface Article {
 export const articles: Article[] = [
   {
     category: "tech-blogs",
+    file: "how-i-built-prompt-craft",
+    topic: "Tech",
+    title: "How I built Prompt Craft",
+    summary: "The steps behind a game that teaches prompting, one exact answer at a time.",
+    date: "2026-12-25",
+    minutes: 3,
+  },
+  {
+    category: "tech-blogs",
     file: "how-i-built-taaza-khabar",
     topic: "Tech",
     title: "How I built Taaza Khabar",

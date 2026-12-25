@@ -49,9 +49,10 @@ export const projects: Project[] = [
     name: "Prompt Craft",
     summary:
       "A 20-question game that teaches prompting: make the AI say the target answer without using the word yourself.",
-    madeWith: "Cloudflare, OpenAI and Vite",
+    madeWith: "React, Cloudflare Workers AI and Llama",
     live: "https://promptcraft-1th.pages.dev/",
     code: "https://github.com/Debojit-Space/PromptCraft",
+    article: "/tech-blogs/how-i-built-prompt-craft",
     image: { src: promptcraft, width: 1200, height: 750 },
   },
   {
