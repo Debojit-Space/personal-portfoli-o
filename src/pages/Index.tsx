@@ -2,6 +2,7 @@ import parkTall from "@/assets/park-tall.webp";
 import parkWide from "@/assets/park-wide.webp";
 import SiteNav from "@/components/SiteNav";
 import ProjectsSection from "@/components/ProjectsSection";
+import GamesSection from "@/components/GamesSection";
 import ExperienceSection from "@/components/ExperienceSection";
 import WritingSection from "@/components/WritingSection";
 import ContactSection from "@/components/ContactSection";
@@ -37,6 +38,7 @@ const Index = () => {
       </header>
       <main>
         <ProjectsSection />
+        <GamesSection />
         <ExperienceSection />
         <WritingSection />
         <ContactSection />

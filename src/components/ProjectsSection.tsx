@@ -6,7 +6,7 @@ const dayAndMonth = (date: string) =>
 
 const years = [...new Set(projects.map((project) => project.date.slice(0, 4)))];
 
-const TimelineItem = ({ date, name, summary, madeWith, live, code, article, image }: Project) => {
+const TimelineItem = ({ date, name, summary, madeWith, live, liveLabel = "Try it live", code, article, game, image }: Project) => {
   const picture = <img src={image.src} width={image.width} height={image.height} loading="lazy" alt="" />;
 
   return (
@@ -17,8 +17,9 @@ const TimelineItem = ({ date, name, summary, madeWith, live, code, article, imag
         <p>{summary}</p>
         <p className="made">Built with {madeWith}</p>
         <div className="links">
-          {live && <a className="btn full" href={live} aria-label={`Try it live: ${name}`}>Try it live</a>}
+          {live && <a className="btn full" href={live} aria-label={`${liveLabel}: ${name}`}>{liveLabel}</a>}
           {code && <a href={code} aria-label={`View code: ${name}`}>View code</a>}
+          {game && <Link to="/games">See it in Games</Link>}
           {article && <Link to={article}>How I built it</Link>}
         </div>
       </div>
@@ -32,7 +33,7 @@ const TimelineItem = ({ date, name, summary, madeWith, live, code, article, imag
 const ProjectsSection = ({ heading: Heading = "h2" }: { heading?: "h1" | "h2" }) => (
   <section id="projects">
     <div className="wrap">
-      <Heading>Three AI projects you can try</Heading>
+      <Heading>AI projects you can try</Heading>
       <div className="tl">
         {years.map((year) => (
           <div key={year}>

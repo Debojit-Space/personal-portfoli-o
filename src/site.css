@@ -49,6 +49,14 @@ article p{max-width:58ch}.made{color:var(--soft);font-size:15px;margin:10px 0 16
 .tl .what h3+p{margin-top:10px}.tl .links{align-items:center}.tl .links .btn:hover{color:#fff}
 @media(max-width:900px){.tl{--c:0px;--g:32px;padding-left:0}.tl::before{left:7px}.tl .year,.tl .when{width:auto;text-align:left}.tl .year{margin:0;font-weight:600;font-stretch:118%;line-height:1.08;letter-spacing:-.015em;padding-left:32px}.tl li{display:block;padding-left:32px}.tl li::before{left:0}.tl .when{margin-bottom:6px}.tl .shot{display:block;margin-top:20px}}
 
+/* games */
+#games{padding-top:0}
+.game{display:grid;grid-template-columns:7fr 4fr;gap:clamp(24px,4vw,56px);align-items:center;margin-top:44px}
+.game+.game{margin-top:clamp(56px,7vw,96px)}
+.game img{width:100%;border-radius:6px}
+.game .name{font-size:clamp(28px,3.2vw,38px)}.game p{margin-top:14px}.game .btn{margin-top:24px}.game .btn:hover{color:#fff}
+@media(max-width:900px){.game{grid-template-columns:1fr;margin-top:28px}}
+
 /* experience */
 #experience{background:#141414;color:#f0f0ee;--soft:#b9bbb8;--line:#4b4e4c;--ink:#f0f0ee}
 #experience .yr{color:var(--orange)}

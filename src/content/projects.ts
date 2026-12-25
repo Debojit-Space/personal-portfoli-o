@@ -1,23 +1,39 @@
 import screener from "@/assets/screener.jpg";
+import taazaKhabar from "@/assets/taaza-khabar-play.jpg";
 import promptcraft from "@/assets/promptcraft.jpg";
 import chat from "@/assets/chat.jpg";
 
 export type Project = {
-  /** When the project's code was first added to GitHub, as YYYY-MM-DD. */
+  /** When the project was first published, as YYYY-MM-DD. */
   date: string;
   name: string;
   summary: string;
   madeWith: string;
   /** Leave out until the project has a page people can open; it adds the "Live" badge and button. */
   live?: string;
+  /** Text of the live button, if not "Try it live". */
+  liveLabel?: string;
   code?: string;
   /** Path of an article on this site about building it. */
   article?: string;
+  /** Set for games, to link to the games page. */
+  game?: boolean;
   image: { src: string; width: number; height: number };
 };
 
 /** Newest first. The timeline groups them by year. */
 export const projects: Project[] = [
+  {
+    date: "2026-12-22",
+    name: "Taaza Khabar",
+    summary:
+      "A calm newspaper round through an Indian village. Ride past the houses and throw each paper to its doorstep.",
+    madeWith: "Claude and Three.js",
+    live: "https://debojitbanik.com/games/taaza-khabar/",
+    liveLabel: "Play it now",
+    game: true,
+    image: { src: taazaKhabar, width: 1200, height: 750 },
+  },
   {
     date: "2025-08-20",
     name: "Personal Assistance Chatbot",
