@@ -1,6 +1,7 @@
 import parkTall from "@/assets/park-tall.webp";
 import parkWide from "@/assets/park-wide.webp";
 import SiteNav from "@/components/SiteNav";
+import SocialLinks from "@/components/SocialLinks";
 import ProjectsSection from "@/components/ProjectsSection";
 import GamesSection from "@/components/GamesSection";
 import ExperienceSection from "@/components/ExperienceSection";
@@ -25,6 +26,7 @@ const Index = () => {
               I'm Debojit: tinkerer of AI, student of markets, seeker within. I turn ideas into apps and games, dig into
               Indian companies, and share what I'm learning about money and the mind.
             </p>
+            <SocialLinks />
             <div className="row">
               <a className="btn full" href="#projects">See my projects</a>
               <a className="btn" href="#contact">Get in touch</a>

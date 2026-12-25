@@ -26,6 +26,7 @@ Content is up to 1180px wide with 16 to 48px side gutters. Sections have 64 to 1
 ## Components
 
 - `.btn` outlined button, `.btn.full` main action. One main action per screen.
+- `.social` row of white channel logos under the first-screen introduction, orange on hover. Each logo is a 44px target with its name as the label.
 - `.tl` projects timeline: one line, an orange dot per project, newest first, grouped by year. Projects live in `src/content/projects.ts`; "Live" and "Try it live" appear only when a project has a page that opens.
 - `.follow` three full-width rows under the articles (YouTube, Substack, then X), each with a follow button and five posts that scroll sideways. The cards (`.em`) copy each site's own embed style and colors, the one exception to the orange, black and gray palette. YouTube and Substack update from their feeds, and X posts are chosen at `/admin` (see README). Images are 720 by 405.
 - `.game` one game: a color screenshot beside its name, a short description and one orange Play button. The homepage shows the newest game and `/games` shows all. Games live in `src/content/games.ts`.

@@ -1,14 +1,15 @@
 import { useState } from "react";
+import { social } from "@/content/social";
 
 const email = "debojitkangsabanik@gmail.com";
 
 const ways = [
   ["Book a meeting", "Google Calendar", "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3X46_VYOB0HWWJJiY2GhihgN7LizUg1K_3VIqK6-iq6tfdnek2moyOYnGbqhRCvnDBBkDAn6SC"],
   ["Message me", "WhatsApp", "https://wa.me/918011129328?text=Hi%20Debojit,%20I%20found%20you%20from%20your%20website!"],
-  ["LinkedIn", "dkbanik", "https://www.linkedin.com/in/dkbanik/"],
+  ["LinkedIn", "dkbanik", social.linkedin],
   ["GitHub", "Debojit-Space", "https://github.com/Debojit-Space"],
-  ["X", "dkbanik", "https://x.com/dkbanik"],
-  ["Instagram", "dkbanik", "https://instagram.com/dkbanik"],
+  ["X", "dkbanik", social.x],
+  ["Instagram", "dkbanik", social.instagram],
 ];
 
 const ContactSection = () => {
