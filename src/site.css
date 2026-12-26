@@ -182,6 +182,7 @@ article p{max-width:58ch}.made{color:var(--soft);font-size:15px;margin:10px 0 16
 .adm input:not([type=checkbox],[type=file]),.adm textarea{width:100%;min-height:46px;padding:10px 14px;border:1.5px solid var(--line);border-radius:8px;background:none;color:inherit;font:inherit}
 .adm .fld{margin-top:20px}.adm .chk{display:flex;align-items:center;gap:10px;font-weight:500}.adm .chk input{width:20px;height:20px;accent-color:var(--orange)}
 .adm .row{margin-top:20px}.adm .btn:disabled{opacity:.45;cursor:default}
+.adm .sync p{max-width:62ch}.adm .new{list-style:disc;margin:8px 0 0;padding-left:20px}.adm .new li::marker{color:var(--orange)}
 .adm .hint{color:var(--soft);font-size:15px;margin-top:6px}
 .adm .msg{min-height:26px;margin-top:20px;font-weight:600}.adm .msg.bad{color:light-dark(#b3261e,#ff9d94)}
 .adm .see{list-style:none;padding:0;margin:24px 0 0;max-width:380px}

@@ -24,6 +24,7 @@ npm run dev
 | Games | `src/content/games.ts` |
 | Work experience and skills | `src/components/ExperienceSection.tsx` |
 | Resume PDF | `src/content/resume/` |
+| Extra facts the chatbot knows about you | `src/content/chatbot-facts.md` |
 | Articles | Add a Markdown file in a folder of `src/content/`, then an entry in `src/content/articles.ts` |
 | Links to X, LinkedIn, YouTube, Substack and Instagram, and the email address | `src/content/social.ts` |
 | Other contact details | `src/components/ContactSection.tsx` |
@@ -47,6 +48,12 @@ The homepage asks `/api/latest` (a Cloudflare Pages Function in `functions/`) fo
 - **X** posts are chosen on the admin page at `/admin`.
 
 If something can't be loaded, the lists in `src/content/latest.ts` and `src/content/x-posts.ts` show instead.
+
+## Chatbot
+
+The [chatbot](https://github.com/Debojit-Space/PortfolioChatApp) reads `/api/chat-knowledge`. After a change to articles, projects, games, experience, links or facts is live, open `/admin` and press **Sync chatbot**. The page lists what the chatbot doesn't have yet.
+
+Each build collects that content into `/chat-knowledge.json` (`scripts/chat-knowledge.ts`), and Sync saves a copy in the `SITE_KV` storage. New YouTube, Substack and X posts reach the chatbot without a sync. Everything the chatbot knows is public.
 
 ### Settings the admin page needs
 

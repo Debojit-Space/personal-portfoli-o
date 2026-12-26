@@ -50,11 +50,16 @@ export const parseSubstack = (xml: string): Article[] =>
     }];
   });
 
-/** Reads a feed, at most once every half hour. If the site doesn't answer, uses the last good copy. */
-export const loadFeed = async <T>(kv: KVNamespace | undefined, key: string, url: string, parse: (xml: string) => T[]) => {
+/**
+ * Reads a feed, at most once every half hour. If the site doesn't answer, uses the last good copy.
+ * A new `version` skips the half-hour wait once.
+ */
+export const loadFeed = async <T>(kv: KVNamespace | undefined, key: string, url: string, parse: (xml: string) => T[], version = "") => {
   const saved = await kv?.get(key).catch(() => null);
   try {
-    const response = await fetch(url, {
+    const address = new URL(url);
+    if (version) address.searchParams.set("v", version);
+    const response = await fetch(address, {
       signal: AbortSignal.timeout(5000),
       cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": 1800, "300-599": 60 } },
     });
