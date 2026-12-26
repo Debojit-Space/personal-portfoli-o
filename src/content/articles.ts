@@ -19,6 +19,15 @@ export interface Article {
 export const articles: Article[] = [
   {
     category: "tech-blogs",
+    file: "how-i-built-my-chatbot",
+    topic: "Tech",
+    title: "How I built my chatbot",
+    summary: "Why I took the search out of my RAG chatbot and gave it my whole website instead.",
+    date: "2026-12-26",
+    minutes: 4,
+  },
+  {
+    category: "tech-blogs",
     file: "how-i-built-prompt-craft",
     topic: "Tech",
     title: "How I built Prompt Craft",
