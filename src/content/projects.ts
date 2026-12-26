@@ -39,7 +39,7 @@ export const projects: Project[] = [
     date: "2025-08-20",
     name: "Personal Assistance Chatbot",
     summary: "Answers questions about me and my work, using the content of this website as its source.",
-    madeWith: "Cloudflare Workers AI, Llama and RAG",
+    madeWith: "Cloudflare Workers AI and Gemma 4",
     live: "https://chat.debojitbanik.com",
     code: "https://github.com/Debojit-Space/PortfolioChatApp",
     image: { src: chat, width: 820, height: 512 },

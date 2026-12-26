@@ -1,0 +1,8 @@
+- Full name: Debojit Kangsa Banik. He goes by Debojit Banik online.
+- In his own words: "Tinkerer of AI, student of markets, seeker within. I turn ideas into apps and games, dig into Indian companies, and share what I'm learning about money and the mind."
+- Software engineer with 9+ years of experience, mostly in backend and distributed systems, and now in AI agents.
+- Most recent role: Delivery Module Lead at Mphasis, February 2026 to December 2026.
+- From Silchar, Assam, India.
+- His team earned an Honorable Mention in the Vista Global Hackathon 2021 for a machine learning model that predicts how well a social media post will do.
+- What he shares where: finance and Indian companies on X, tech and AI tutorials on YouTube, philosophy and spirituality on Substack, and longer articles on his website.
+- This assistant is his Personal Assistance Chatbot project. He first built it in August 2025 with Llama and RAG, and rebuilt it in December 2026 with Gemma 4 on Cloudflare Workers AI.

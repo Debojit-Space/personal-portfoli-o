@@ -1,20 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import ChatSync from "@/components/ChatSync";
 import PageLayout from "@/components/PageLayout";
 import { XCard } from "@/components/PostCards";
 import { SHOWN, sortXPosts, X_HANDLE, xPostTime, type XPost } from "@/content/x-posts";
 import { usePageMeta } from "@/hooks/use-page-meta";
-
-type Message = { text: string; bad?: boolean };
-
-const EXPIRED = "Couldn't reach the site. Reload this page to sign in again, then retry.";
-
-const call = async <T,>(path: string, init?: RequestInit): Promise<T> => {
-  const response = await fetch(`/admin/api/${path}`, init).catch(() => null);
-  if (!response?.headers.get("content-type")?.includes("json")) throw new Error(EXPIRED);
-  const body = await response.json();
-  if (!response.ok) throw new Error(body.error);
-  return body;
-};
+import { call, type Message } from "@/lib/admin-call";
 
 /** Crops a picture to the 720 by 405 pixels that the cards use. */
 const toCardPicture = async (file: File) => {
@@ -32,7 +22,7 @@ const toCardPicture = async (file: File) => {
 };
 
 const Admin = () => {
-  usePageMeta("Admin | Debojit Banik", "Choose the X posts on the homepage.");
+  usePageMeta("Admin | Debojit Banik", "Update the chatbot and choose the X posts on the homepage.");
   const [posts, setPosts] = useState<XPost[]>();
   const [link, setLink] = useState("");
   const [draft, setDraft] = useState<XPost>();
@@ -112,8 +102,11 @@ const Admin = () => {
   return (
     <PageLayout>
       <div className="wrap page"><div className="adm">
-        <h1>X posts on the homepage</h1>
-        <p className="intro">The homepage shows your pinned post first, then the newest, {SHOWN} in all. YouTube and Substack update by themselves.</p>
+        <h1>Admin</h1>
+        <ChatSync />
+
+        <h2>X posts on the homepage</h2>
+        <p>The homepage shows your pinned post first, then the newest, {SHOWN} in all. YouTube and Substack update by themselves.</p>
 
         {posts && (
           <form className="fld" onSubmit={getPost}>
