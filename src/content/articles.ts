@@ -22,9 +22,9 @@ export const articles: Article[] = [
     file: "how-i-built-my-chatbot",
     topic: "Tech",
     title: "How I built my chatbot",
-    summary: "Why I took the search out of my RAG chatbot and gave it my whole website instead.",
+    summary: "From a RAG chatbot in 2025 to one that runs on Gemma 4 and knows my whole website.",
     date: "2026-12-26",
-    minutes: 4,
+    minutes: 3,
   },
   {
     category: "tech-blogs",

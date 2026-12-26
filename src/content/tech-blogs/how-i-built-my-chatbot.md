@@ -4,76 +4,64 @@ My chatbot answers questions about me, my work and my writing. It sits in the co
 
 ![The chatbot open on my homepage, with three starter questions to pick from](/blog/chatbot.jpg)
 
-I built it twice. The first version, in August 2025, used RAG, which was the new thing back then. In December 2026 I rebuilt it with Claude: I said what I wanted and made the choices, and Claude wrote the code.
+I built the first version in August 2025, and it did its job well for its time. In December 2026 I upgraded it to a newer model, Gemma 4, and gave it much more to talk about.
 
-## 1. I started with RAG
+## 1. I built the first version with RAG
 
-RAG means the app first searches your documents, then gives the pieces it finds to an AI model to write the answer.
+In 2025, RAG was the new thing. It means the app first searches your documents, then gives the pieces it finds to an AI model to write the answer.
 
-I used Cloudflare’s ready-made version, called AutoRAG at the time. I gave it four files: one about me, one article and two stock write-ups. It cut them into 41 small pieces, called chunks. Llama 3.3 wrote the answers.
+I used Cloudflare’s ready-made version, called AutoRAG at the time. I gave it four files: one about me, one article and two stock write-ups. It split them into 41 small pieces, called chunks, and Llama 3.3 wrote the answers.
 
-A small app on Cloudflare Workers connected it to a chat page and to the bubble on my website.
+A small app on Cloudflare Workers connected it to a chat page and to a bubble on my website. With that, visitors could ask my website a question and get an answer.
 
-## 2. I found out why the answers were weak
+## 2. I decided it was time for an upgrade
 
-By December 2026 the chatbot felt dated, and its answers weren’t relevant or interesting. I blamed the old model and the chunking, so I asked Claude to go through the code and test it.
+A lot changed in the months after that. I had new projects, new articles and more videos, and AI models had moved on too.
 
-The model was old. The chunk size was fine. The bigger problem was that the chatbot hardly knew anything:
+The next version had four goals:
 
-- Its four files were from August 2025. Asked where I work, it said the documents didn’t specify.
-- It had no contact details and nothing about my YouTube videos.
-- The search let in weak matches, up to 25 pieces for one question.
-- Each message was sent alone, so it couldn’t follow a conversation.
+- Know everything that’s on my website.
+- Use a newer model.
+- Remember the conversation, so people can ask follow-up questions.
+- Match the new look of the website.
 
-## 3. I took the search out
+## 3. I moved to Gemma 4
 
-All the text on my website is about 17,000 tokens, the small pieces of words that a model reads. The new model can take 256,000 at once. So there was no need to search.
+Gemma 4 is Google’s open model, and it runs on Cloudflare, where the chatbot already lived. In a comparison of a few models, it came out as the best fit: all five test questions right, at a low price.
 
-Now the chatbot gets everything with every question: my articles, projects, games, experience, links and latest posts. A search can’t miss the right piece if there is no search.
+It can also read a lot at once: up to 256,000 tokens, which are the small pieces of words that a model reads. That made the next step possible.
 
-The catch is that each question uses more of my free AI allowance. If the website’s text grows several times over, search will make sense again.
+## 4. I gave it my whole website
 
-## 4. I changed the model
+All the text on my website is about 17,000 tokens, so it fits in one go. Now the chatbot gets everything with every question: my articles, projects, games, experience, links and latest posts.
 
-Claude tried five models that Cloudflare offers, using the same shortened version of my content. These are the results:
+This keeps the design simple, because there is nothing to split or search. If the website grows several times over, I can bring RAG back for the articles.
 
-| Model | What happened |
-|---|---|
-| Gemma 4 26B | Got all five test questions right, at a low price |
-| GPT-OSS 120B | Accurate, but wordier and more expensive |
-| Qwen 3.8 27B | Got my current work status wrong |
-| GLM 4.7 Flash | Cheapest, but ignored its rules when asked to |
-| DeepSeek V4.1 Flash | Not available on the free plan |
+## 5. I added a Sync button
 
-Gemma 4, Google’s open model, is the one it uses now.
-
-## 5. I asked for a Sync button
-
-I didn’t want to run a script every time I changed something on the website. So I asked for a button on my admin page.
+I wanted the chatbot to keep up with the website easily, so my admin page now has a button for it.
 
 1. When the website is built, it collects all its text into one file.
 2. I press **Sync chatbot**, and a copy of that file is saved in Cloudflare’s storage.
 3. The chatbot starts using the new copy within about two minutes.
 
-New YouTube, Substack and X posts reach it without the button. It knows the titles of my videos, but not what I say in them.
+New YouTube, Substack and X posts reach it by themselves.
 
-## 6. I gave it rules and limits
+## 6. I made it nicer to talk to
 
-The chatbot may only use what’s on my website, and it should say so when it doesn’t know something. It doesn’t give advice on buying or selling stocks.
+- Answers appear as they are written.
+- It remembers the conversation, so you can ask a follow-up.
+- It links to the projects and articles it mentions.
+- It has three starter questions, for when you don’t know what to ask.
+- It works on phones and in dark mode.
 
-It runs on Cloudflare’s free plan, and my other AI apps share the same daily allowance. So that one person can’t use it all up, each visitor gets 20 questions a day.
-
-## 7. I put it online, and the build failed
-
-The new code was ready, but Cloudflare refused to build it. The message said the build token belonged to a user who had left my organization. I’m the only person in my account.
-
-I tried two other tokens, and it still failed. The cause turned out to be an old token from August 2025, still saved in the chatbot’s build settings. I deleted it, and the next build worked.
+It sticks to what’s on my website and says so when it doesn’t know something. Each visitor gets 20 questions a day, so there’s enough for everyone.
 
 ## What it’s made with
 
-- **Cloudflare Workers** runs the chatbot.
+- **Cloudflare Workers** runs the chatbot, as it has since the first version.
 - **Gemma 4** on Cloudflare Workers AI writes the answers.
 - **Cloudflare KV** stores the copy of my website’s text.
-- **Claude** wrote the code for the new version.
+- **Claude** wrote the code for the upgrade.
 
 The code is [on GitHub](https://github.com/Debojit-Space/PortfolioChatApp).
