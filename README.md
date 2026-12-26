@@ -51,7 +51,7 @@ If something can't be loaded, the lists in `src/content/latest.ts` and `src/cont
 
 ## Chatbot
 
-The [chatbot](https://github.com/Debojit-Space/PortfolioChatApp) reads `/api/chat-knowledge`. After a change to articles, projects, games, experience, links or facts is live, open `/admin` and press **Sync chatbot**. The page lists what the chatbot doesn't have yet.
+The [chatbot](https://github.com/Debojit-Space/PortfolioChatApp) reads `/api/chat-knowledge`. After a change to articles, projects, games, experience, links or facts is live, open `/admin` and press **Sync chatbot**. The page lists what the chatbot doesn't have yet, and says if the chatbot is using its backup file because it couldn't read this website.
 
 Each build collects that content into `/chat-knowledge.json` (`scripts/chat-knowledge.ts`), and Sync saves a copy in the `SITE_KV` storage. New YouTube, Substack and X posts reach the chatbot without a sync. Everything the chatbot knows is public.
 
