@@ -42,7 +42,8 @@ export const projects: Project[] = [
     madeWith: "Cloudflare Workers AI and Gemma 4",
     live: "https://chat.debojitbanik.com",
     code: "https://github.com/Debojit-Space/PortfolioChatApp",
-    image: { src: chat, width: 820, height: 512 },
+    article: "/tech-blogs/how-i-built-my-chatbot",
+    image: { src: chat, width: 1200, height: 750 },
   },
   {
     date: "2025-08-09",
