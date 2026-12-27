@@ -33,7 +33,7 @@ Content is up to 1180px wide with 16 to 48px side gutters. Sections have 64 to 1
 - `.links` links under a project: one orange "Try it live" button, then text links.
 - `ArticleList` rows with a rule between them, not cards. The homepage shows the newest article of each topic (tech, spirituality, finance) and `/writing` shows all, with the topic filter.
 
-- `.band` black heading band on article and category pages: topic in orange, title in white.
+- `.band` black heading band on article, category and `/writing` pages: topic in orange, title in white.
 - `.md` article text: orange list markers, links and table heading rule; code on black; quotes on `--mist`.
 
 ## Imagery

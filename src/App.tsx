@@ -1,5 +1,5 @@
 import { Toaster } from "@/components/ui/toaster";
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect } from "react";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -21,10 +21,11 @@ const queryClient = new QueryClient();
 const ScrollHandler = ({ children }: { children: React.ReactNode }) => {
   const { pathname, hash, key } = useLocation();
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const target = hash ? document.getElementById(hash.slice(1)) : null;
     if (target) target.scrollIntoView();
-    else window.scrollTo(0, 0);
+    // Instant, because the site scrolls smoothly and a new page would slide up from the old position.
+    else window.scrollTo({ top: 0, behavior: "instant" });
   }, [pathname, hash, key]);
 
   return <>{children}</>;
