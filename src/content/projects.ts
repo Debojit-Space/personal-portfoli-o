@@ -4,7 +4,20 @@ import promptcraft from "@/assets/promptcraft.jpg";
 import chat from "@/assets/chat.jpg";
 import traderDna from "@/assets/trader-dna.jpg";
 
+export type Kind = "games" | "tools" | "ai";
+
+/** The sections projects are grouped into, in the order the tabs show them. */
+export const kinds: { id: Kind; label: string }[] = [
+  { id: "games", label: "Games" },
+  { id: "tools", label: "Tools" },
+  { id: "ai", label: "AI" },
+];
+
+export const kindLabel = (kind: Kind) => kinds.find((k) => k.id === kind)?.label ?? "";
+
 export type Project = {
+  /** Which section the project belongs to. */
+  kind: Kind;
   /** When the project was first published, as YYYY-MM-DD. */
   date: string;
   name: string;
@@ -26,6 +39,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     date: "2026-12-27",
+    kind: "tools",
     name: "Trader DNA",
     summary:
       "Upload a broker tradebook and find out what kind of trader you are. It reads your trades in your browser, so your data never leaves your device.",
@@ -36,6 +50,7 @@ export const projects: Project[] = [
   },
   {
     date: "2026-12-22",
+    kind: "games",
     name: "Taaza Khabar",
     summary:
       "A calm newspaper round through an Indian village. Ride past the houses and throw each paper to its doorstep.",
@@ -48,6 +63,7 @@ export const projects: Project[] = [
   },
   {
     date: "2025-08-20",
+    kind: "ai",
     name: "Personal Assistance Chatbot",
     summary: "Answers questions about me and my work, using the content of this website as its source.",
     madeWith: "Cloudflare Workers AI and Gemma 4",
@@ -58,6 +74,7 @@ export const projects: Project[] = [
   },
   {
     date: "2025-08-09",
+    kind: "games",
     name: "Prompt Craft",
     summary:
       "A 20-question game that teaches prompting: make the AI say the target answer without using the word yourself.",
@@ -69,6 +86,7 @@ export const projects: Project[] = [
   },
   {
     date: "2025-08-01",
+    kind: "tools",
     name: "Screener Query Assistant",
     summary:
       "Turns plain questions into working Screener queries, so you can filter stocks without learning the syntax.",
