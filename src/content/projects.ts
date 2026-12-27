@@ -2,6 +2,7 @@ import screener from "@/assets/screener.jpg";
 import taazaKhabar from "@/assets/taaza-khabar-play.jpg";
 import promptcraft from "@/assets/promptcraft.jpg";
 import chat from "@/assets/chat.jpg";
+import traderDna from "@/assets/trader-dna.jpg";
 
 export type Project = {
   /** When the project was first published, as YYYY-MM-DD. */
@@ -23,6 +24,16 @@ export type Project = {
 
 /** Newest first. The timeline groups them by year. */
 export const projects: Project[] = [
+  {
+    date: "2026-12-27",
+    name: "Trader DNA",
+    summary:
+      "Upload a broker tradebook and find out what kind of trader you are. It reads your trades in your browser, so your data never leaves your device.",
+    madeWith: "Claude and plain JavaScript",
+    live: "https://debojitbanik.com/tools/trader-dna/",
+    code: "https://github.com/Debojit-Space/trader-dna",
+    image: { src: traderDna, width: 1200, height: 750 },
+  },
   {
     date: "2026-12-22",
     name: "Taaza Khabar",
