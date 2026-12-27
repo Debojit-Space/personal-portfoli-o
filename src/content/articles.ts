@@ -19,6 +19,15 @@ export interface Article {
 export const articles: Article[] = [
   {
     category: "tech-blogs",
+    file: "how-i-built-trader-dna",
+    topic: "Tech",
+    title: "How I built Trader DNA",
+    summary: "A tool that reads any broker's tradebook in your browser and tells you what kind of trader you are.",
+    date: "2026-12-27",
+    minutes: 4,
+  },
+  {
+    category: "tech-blogs",
     file: "how-i-built-my-chatbot",
     topic: "Tech",
     title: "How I built my chatbot",

@@ -46,6 +46,7 @@ export const projects: Project[] = [
     madeWith: "Claude and plain JavaScript",
     live: "https://debojitbanik.com/tools/trader-dna/",
     code: "https://github.com/Debojit-Space/trader-dna",
+    article: "/tech-blogs/how-i-built-trader-dna",
     image: { src: traderDna, width: 1200, height: 750 },
   },
   {
