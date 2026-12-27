@@ -59,7 +59,6 @@ article p{max-width:58ch}.made{color:var(--soft);font-size:15px;margin:10px 0 16
 #experience .btn{margin-top:40px}
 
 /* writing */
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
 .pick{display:flex;flex-wrap:wrap;gap:8px}
 .pick button{min-height:44px;padding:4px 18px;border:1.5px solid var(--line);border-radius:99px;background:none;color:inherit;font:inherit;font-size:16px;font-weight:500;cursor:pointer}
 .pick button[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:#141414}

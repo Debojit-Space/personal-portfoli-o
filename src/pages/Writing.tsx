@@ -10,14 +10,12 @@ const Writing = () => {
   const [topic, setTopic] = useState<"All" | Topic>("All");
   return (
     <PageLayout>
+      <div className="band"><div className="wrap"><h1>All my writing</h1></div></div>
       <div className="wrap page">
-        <div className="head">
-          <h1>Writing</h1>
-          <div className="pick" role="group" aria-label="Filter articles by topic">
-            {(["All", ...topics] as const).map((t) => (
-              <button key={t} type="button" aria-pressed={t === topic} onClick={() => setTopic(t)}>{t}</button>
-            ))}
-          </div>
+        <div className="pick" role="group" aria-label="Filter articles by topic">
+          {(["All", ...topics] as const).map((t) => (
+            <button key={t} type="button" aria-pressed={t === topic} onClick={() => setTopic(t)}>{t}</button>
+          ))}
         </div>
         <ArticleList items={articles.filter((a) => topic === "All" || a.topic === topic)} />
         <p className="more">I also write on <a href={social.substack}>Substack</a>.</p>
