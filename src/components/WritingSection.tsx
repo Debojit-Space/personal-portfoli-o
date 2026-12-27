@@ -8,7 +8,7 @@ const WritingSection = () => (
     <div className="wrap">
       <h2>Writing</h2>
       <ArticleList items={newestPerTopic} />
-      <p className="more"><Link to="/writing">Read more</Link></p>
+      <p className="more"><Link to="/writings">Read more</Link></p>
       <FollowLinks />
     </div>
   </section>

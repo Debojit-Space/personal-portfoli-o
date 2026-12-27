@@ -60,7 +60,7 @@ const App = () => {
               <Route path="/" element={<Index />} />
               <Route path="/projects" element={<Projects />} />
               <Route path="/games" element={<Games />} />
-              <Route path="/writing" element={<Writing />} />
+              <Route path="/writings" element={<Writing />} />
               <Route path="/admin" element={<Suspense fallback={null}><Admin /></Suspense>} />
               <Route path="/:slug" element={<BlogCategory />} />
               <Route path="/:slug/:post" element={<BlogPost />} />
