@@ -1,53 +1,44 @@
-import { Link } from "react-router-dom";
-import { projects, type Project } from "@/content/projects";
+import { useState } from "react";
+import { kindLabel, kinds, projects, type Kind } from "@/content/projects";
+import PostCarousel from "./PostCarousel";
+import { LiveBadge, ProjectLinks, ProjectPicture } from "./ProjectParts";
 
-const dayAndMonth = (date: string) =>
-  new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
+/** The home page row: tabs for All, Games, Tools and AI above a sideways-scrolling row of project cards. */
+const ProjectsSection = () => {
+  const [tab, setTab] = useState<Kind | "all">("all");
+  const shown = projects.filter((project) => tab === "all" || project.kind === tab);
 
-const years = [...new Set(projects.map((project) => project.date.slice(0, 4)))];
-
-const TimelineItem = ({ date, name, summary, madeWith, live, liveLabel = "Try it live", code, article, game, image }: Project) => {
-  const picture = <img src={image.src} width={image.width} height={image.height} loading="lazy" alt="" />;
-
-  return (
-    <li>
-      <p className="when"><time dateTime={date}>{dayAndMonth(date)}</time></p>
-      <div className="what">
-        <h3>{name} {live && <span className="live">Live</span>}</h3>
-        <p>{summary}</p>
-        <p className="made">Built with {madeWith}</p>
-        <div className="links">
-          {live && <a className="btn full" href={live} aria-label={`${liveLabel}: ${name}`}>{liveLabel}</a>}
-          {code && <a href={code} aria-label={`View code: ${name}`}>View code</a>}
-          {game && <Link to="/games">See it in Games</Link>}
-          {article && <Link to={article}>How I built it</Link>}
-        </div>
-      </div>
-      {live
-        ? <a className="shot plain" href={live} tabIndex={-1} aria-hidden="true">{picture}</a>
-        : <div className="shot">{picture}</div>}
-    </li>
-  );
-};
-
-const ProjectsSection = ({ heading: Heading = "h2" }: { heading?: "h1" | "h2" }) => (
-  <section id="projects">
-    <div className="wrap">
-      <Heading>AI projects you can try</Heading>
-      <div className="tl">
-        {years.map((year) => (
-          <div key={year}>
-            <p className="year">{year}</p>
-            <ol>
-              {projects.filter((project) => project.date.startsWith(year)).map((project) => (
-                <TimelineItem key={project.name} {...project} />
-              ))}
-            </ol>
-          </div>
+  const tabs = (
+    <div className="who">
+      <div className="pick" role="group" aria-label="Show projects">
+        {[{ id: "all", label: "All" }, ...kinds].map(({ id, label }) => (
+          <button key={id} type="button" aria-pressed={tab === id} onClick={() => setTab(id as Kind | "all")}>{label}</button>
         ))}
       </div>
     </div>
-  </section>
-);
+  );
+
+  return (
+    <section id="projects">
+      <div className="wrap">
+        <h2>Projects</h2>
+        <PostCarousel key={tab} label="Projects" more="See all projects" moreHref="/projects" lead={tabs}>
+          {shown.map((project) => (
+            <li key={project.name}>
+              <article className="pj">
+                <ProjectPicture image={project.image} live={project.live} />
+                <p className="kind">{kindLabel(project.kind)}</p>
+                <h3>{project.name} {project.live && <LiveBadge />}</h3>
+                <p>{project.summary}</p>
+                <p className="made">Built with {project.madeWith}</p>
+                <ProjectLinks {...project} />
+              </article>
+            </li>
+          ))}
+        </PostCarousel>
+      </div>
+    </section>
+  );
+};
 
 export default ProjectsSection;
